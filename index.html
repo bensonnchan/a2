@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ninja Français: 詞彙斬擊者</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="missionWrapper">
+      <div id="mission" class="pill mission-pill">任務：載入中…</div>
+    </div>
+    <div class="row">
+      <div class="right">
+        <div id="score" class="pill">分數：0</div>
+        <div id="combo" class="pill subtle">連擊：x1</div>
+        <div id="lives" class="pill" aria-label="Lives">❤❤❤❤</div>
+        <button id="bgBtn" class="pill btnSmall" type="button">背景 🖼️</button>
+        <button id="bgResetBtn" class="pill btnSmall" type="button">重設 ♻️</button>
+        <button id="tipsBtn" class="pill btnSmall" type="button">貼士 💡</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="bgFile" type="file" accept="image/*" hidden />
+
+  <canvas id="game" aria-label="Ninja Français Canvas"></canvas>
+
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div class="card">
+      <div class="title">輸咗喇 😵</div>
+      <div id="final" class="subtitle">你攞咗 0 分</div>
+      <button id="restart" class="btn">再嚟過 🔁</button>
+    </div>
+  </div>
+
+  <div id="tipsOverlay" class="hidden" role="dialog" aria-modal="true">
+    <div class="card tipsCard">
+      <div class="title">貼士 💡（唔會直接畀答案）</div>
+      <div class="subtitle">📌 用規律估，唔好靠提示。</div>
+      <ul id="tipsList" class="tipsList" aria-label="Tips list"></ul>
+      <div class="tipsActions">
+        <button id="tipsClose" class="btn" type="button">收埋 ✖️</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js?v=20260317e" defer></script>
+</body>
+</html>

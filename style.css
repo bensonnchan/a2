@@ -1,0 +1,155 @@
+:root{
+  --bg0:#0b1020;
+  --bg1:#071018;
+  --chalk:#e7eefc;
+  --muted:rgba(231,238,252,.75);
+  --glass:rgba(10,16,32,.55);
+  --glass2:rgba(10,16,32,.35);
+  --border:rgba(231,238,252,.18);
+  --accent:#67d5ff;
+  --accent2:#ff63d0;
+  --danger:#ff3b3b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  overflow:hidden;
+  background:radial-gradient(1200px 800px at 50% 20%, #111c34 0%, var(--bg0) 45%, var(--bg1) 100%);
+  color:var(--chalk);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+}
+
+#game{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  display:block;
+  touch-action:none;
+}
+
+#ui{
+  position:fixed;
+  top:calc(env(safe-area-inset-top) + 10px);
+  left:calc(env(safe-area-inset-left) + 10px);
+  right:calc(env(safe-area-inset-right) + 10px);
+  z-index:2;
+  pointer-events:none;
+}
+
+#missionWrapper {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 10;
+}
+
+.mission-pill {
+  font-size: 24px;
+  font-weight: 900;
+  padding: 14px 32px;
+  background: linear-gradient(180deg, rgba(20, 30, 60, 0.95), rgba(10, 16, 32, 0.95));
+  border: 3px solid #ffd700; /* golden accent to make it pop */
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.2);
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  border-radius: 999px;
+  letter-spacing: 1px;
+  animation: pulse-mission 2s infinite alternate;
+}
+
+@keyframes pulse-mission {
+  0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.2); }
+  100% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.4); transform: scale(1.02); }
+}
+
+.row{display:flex; align-items:flex-start; justify-content:flex-end; gap:10px; margin-bottom:10px;}
+.right{display:flex; gap:10px; align-items:center; flex-wrap: wrap; justify-content: flex-end;}
+.hint{opacity:.95}
+
+.pill{
+  padding:10px 12px;
+  border-radius:999px;
+  background:linear-gradient(180deg, var(--glass), var(--glass2));
+  border:1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  letter-spacing:.2px;
+}
+
+.btnSmall{
+  pointer-events:auto;
+  cursor:pointer;
+  padding:10px 12px;
+  font-weight:800;
+  color:var(--chalk);
+  background:linear-gradient(180deg, rgba(231,238,252,.14), rgba(231,238,252,.08));
+}
+.btnSmall:hover{filter:brightness(1.06)}
+.btnSmall:active{transform:translateY(1px)}
+
+.tipsCard{ text-align:left; }
+.tipsList{
+  margin:10px 0 14px;
+  padding-left:18px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.tipsList li{ margin:6px 0; }
+.tipsActions{ display:flex; justify-content:flex-end; }
+
+.subtle{color:var(--muted)}
+
+#overlay{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:rgba(0,0,0,.55);
+  z-index:3;
+}
+.hidden{display:none !important;}
+
+.card{
+  width:min(420px, calc(100vw - 40px));
+  padding:22px 18px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(12,18,38,.92), rgba(7,12,24,.92));
+  box-shadow: 0 40px 80px rgba(0,0,0,.6);
+  text-align:center;
+}
+
+.title{font-size:28px; font-weight:800; margin-bottom:8px;}
+.subtitle{color:var(--muted); margin-bottom:14px;}
+
+.btn{
+  pointer-events:auto;
+  cursor:pointer;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid rgba(231,238,252,.22);
+  color:var(--chalk);
+  background:linear-gradient(180deg, rgba(103,213,255,.25), rgba(255,99,208,.18));
+  font-weight:700;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+
+@media (max-width: 600px) {
+  #missionWrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .mission-pill {
+    font-size: 18px;
+    padding: 10px 20px;
+    white-space: nowrap;
+  }
+}
